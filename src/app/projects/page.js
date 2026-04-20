@@ -10,6 +10,7 @@ export default function ProjectsPage() {
   const { items, loading, error } = useSelector((state) => state.projects);
 
   useEffect(() => {
+    // Lance le chargement des projets au montage de la page.
     dispatch(fetchProjects());
   }, [dispatch]);
 
@@ -21,6 +22,7 @@ export default function ProjectsPage() {
 
       <div className="grid-two">
         {items.map((project) => (
+          // Une carte par projet recu depuis l API.
           <article className="card" key={project.id}>
             <h3>{project.title}</h3>
             <p>{project.description}</p>

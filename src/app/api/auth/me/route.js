@@ -4,6 +4,7 @@ import { getUserIdFromRequest } from "@/lib/auth";
 import { models } from "@/lib/models";
 
 export async function GET(request) {
+  // Lit le token (header ou cookie) pour identifier l utilisateur.
   await initDb();
   const userId = getUserIdFromRequest(request);
 
@@ -12,6 +13,7 @@ export async function GET(request) {
   }
 
   const user = await models.User.findByPk(userId, {
+    // On ne renvoie jamais le mot de passe.
     attributes: ["id", "name", "email"],
   });
 

@@ -4,6 +4,7 @@ import { sequelize } from "./db";
 const globalForModels = globalThis;
 
 function defineModels() {
+  // Table des utilisateurs (authentification).
   const User = sequelize.define(
     "User",
     {
@@ -14,6 +15,7 @@ function defineModels() {
     { tableName: "users" }
   );
 
+  // Table des projets affiches dans le portfolio.
   const Project = sequelize.define(
     "Project",
     {
@@ -26,6 +28,7 @@ function defineModels() {
     { tableName: "projects" }
   );
 
+  // Table des temoignages laisses par les visiteurs.
   const Testimonial = sequelize.define(
     "Testimonial",
     {
@@ -35,6 +38,7 @@ function defineModels() {
     { tableName: "testimonials" }
   );
 
+  // Un utilisateur peut creer plusieurs temoignages.
   User.hasMany(Testimonial, { foreignKey: "userId", onDelete: "CASCADE" });
   Testimonial.belongsTo(User, { foreignKey: "userId" });
 
@@ -44,6 +48,7 @@ function defineModels() {
 export const models =
   globalForModels.__portfolioModels ||
   (() => {
+    // Evite de redefinir les modeles a chaque hot reload.
     const created = defineModels();
     globalForModels.__portfolioModels = created;
     return created;

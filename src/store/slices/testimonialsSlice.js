@@ -8,6 +8,7 @@ const initialState = {
   error: null,
 };
 
+// Recupere la liste des temoignages.
 export const fetchTestimonials = createAsyncThunk(
   "testimonials/fetchAll",
   async (_, thunkAPI) => {
@@ -20,6 +21,7 @@ export const fetchTestimonials = createAsyncThunk(
   }
 );
 
+// Recupere un temoignage par id pour pre-remplir le formulaire.
 export const fetchTestimonialById = createAsyncThunk(
   "testimonials/fetchById",
   async (id, thunkAPI) => {
@@ -32,6 +34,7 @@ export const fetchTestimonialById = createAsyncThunk(
   }
 );
 
+// Cree un nouveau temoignage.
 export const createTestimonial = createAsyncThunk(
   "testimonials/create",
   async (payload, thunkAPI) => {
@@ -44,6 +47,7 @@ export const createTestimonial = createAsyncThunk(
   }
 );
 
+// Met a jour un temoignage existant.
 export const updateTestimonial = createAsyncThunk(
   "testimonials/update",
   async ({ id, payload }, thunkAPI) => {
@@ -62,6 +66,7 @@ const testimonialsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      // Chargement de la liste.
       .addCase(fetchTestimonials.pending, (state) => {
         state.loading = true;
         state.error = null;

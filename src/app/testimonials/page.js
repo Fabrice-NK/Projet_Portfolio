@@ -10,6 +10,7 @@ export default function TestimonialsPage() {
   const { items, loading, error } = useSelector((state) => state.testimonials);
 
   useEffect(() => {
+    // Charge les temoignages au premier affichage.
     dispatch(fetchTestimonials());
   }, [dispatch]);
 
@@ -26,6 +27,7 @@ export default function TestimonialsPage() {
 
       <div className="grid-two">
         {items.map((item) => (
+          // Chaque carte offre un lien vers edition du temoignage.
           <article className="card" key={item.id}>
             <h3>{item.authorName}</h3>
             <p>{item.message}</p>

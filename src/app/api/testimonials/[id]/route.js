@@ -6,6 +6,7 @@ import { testimonialSchema, normalizeValidationError } from "@/lib/validation";
 
 export async function GET(_request, { params }) {
   await initDb();
+  // Controle authentification.
   const userId = getUserIdFromRequest(_request);
 
   if (!userId) {
@@ -24,6 +25,7 @@ export async function GET(_request, { params }) {
 export async function PUT(request, { params }) {
   try {
     await initDb();
+    // Auth obligatoire pour modification.
     const userId = getUserIdFromRequest(request);
 
     if (!userId) {
@@ -35,6 +37,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: "Temoignage introuvable" }, { status: 404 });
     }
 
+    // Seul le proprietaire peut modifier son temoignage.
     if (testimonial.userId !== userId) {
       return NextResponse.json({ error: "Acces refuse" }, { status: 403 });
     }

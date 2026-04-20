@@ -6,6 +6,7 @@ import { testimonialSchema, normalizeValidationError } from "@/lib/validation";
 
 export async function GET(request) {
   await initDb();
+  // Lecture reservee aux utilisateurs connectes.
   const userId = getUserIdFromRequest(request);
 
   if (!userId) {
@@ -22,6 +23,7 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     await initDb();
+    // Le create est egalement protege.
     const userId = getUserIdFromRequest(request);
 
     if (!userId) {
@@ -29,11 +31,13 @@ export async function POST(request) {
     }
 
     const body = await request.json();
+    // Validation message + auteur.
     await testimonialSchema.validate(body);
 
     const testimonial = await models.Testimonial.create({
       authorName: body.authorName,
       message: body.message,
+      // Lie le temoignage a l utilisateur connecte.
       userId,
     });
 

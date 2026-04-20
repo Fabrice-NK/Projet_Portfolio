@@ -7,6 +7,7 @@ const initialState = {
   error: null,
 };
 
+// Inscription via API backend.
 export const registerUser = createAsyncThunk("auth/register", async (payload, thunkAPI) => {
   try {
     const { data } = await apiClient.post("/auth/register", payload);
@@ -16,10 +17,12 @@ export const registerUser = createAsyncThunk("auth/register", async (payload, th
   }
 });
 
+// Login: recupere user + token.
 export const loginUser = createAsyncThunk("auth/login", async (payload, thunkAPI) => {
   try {
     const { data } = await apiClient.post("/auth/login", payload);
     if (typeof window !== "undefined") {
+      // Sauvegarde locale pour les appels axios cote client.
       localStorage.setItem("token", data.token);
     }
     return data.user;
@@ -28,6 +31,7 @@ export const loginUser = createAsyncThunk("auth/login", async (payload, thunkAPI
   }
 });
 
+// Verifie l utilisateur courant a partir du token/cookie.
 export const fetchMe = createAsyncThunk("auth/me", async (_, thunkAPI) => {
   try {
     const { data } = await apiClient.get("/auth/me");
@@ -45,6 +49,7 @@ const authSlice = createSlice({
       state.user = null;
       state.error = null;
       if (typeof window !== "undefined") {
+        // Nettoyage local lors de la deconnexion.
         localStorage.removeItem("token");
       }
     },

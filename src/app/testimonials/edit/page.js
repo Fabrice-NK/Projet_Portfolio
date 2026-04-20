@@ -12,6 +12,7 @@ import {
 function EditTestimonialForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  // En mode edition, l id est dans la query string.
   const id = searchParams.get("id");
   const dispatch = useDispatch();
   const { selected, loading, error } = useSelector((state) => state.testimonials);
@@ -20,6 +21,7 @@ function EditTestimonialForm() {
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
+    // Si id present, charge les donnees existantes du temoignage.
     if (id) dispatch(fetchTestimonialById(id));
   }, [dispatch, id]);
 
@@ -34,6 +36,7 @@ function EditTestimonialForm() {
   };
 
   const validate = () => {
+    // Validation locale pour feedback immediat.
     const nextErrors = {};
     if (!form.authorName.trim()) nextErrors.authorName = "Le nom est obligatoire";
     if (!form.message.trim()) nextErrors.message = "Le message est obligatoire";
@@ -48,6 +51,7 @@ function EditTestimonialForm() {
     if (Object.keys(nextErrors).length > 0) return;
 
     let result;
+    // Meme formulaire pour create et update.
     if (id) {
       result = await dispatch(updateTestimonial({ id, payload: form }));
     } else {

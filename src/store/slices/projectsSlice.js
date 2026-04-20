@@ -8,6 +8,7 @@ const initialState = {
   error: null,
 };
 
+// Charge tous les projets depuis /api/projects.
 export const fetchProjects = createAsyncThunk("projects/fetchAll", async (_, thunkAPI) => {
   try {
     const { data } = await apiClient.get("/projects");
@@ -17,6 +18,7 @@ export const fetchProjects = createAsyncThunk("projects/fetchAll", async (_, thu
   }
 });
 
+// Charge un seul projet pour la page detail.
 export const fetchProjectById = createAsyncThunk("projects/fetchById", async (id, thunkAPI) => {
   try {
     const { data } = await apiClient.get(`/projects/${id}`);
@@ -32,14 +34,17 @@ const projectsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      // Debut du chargement de la liste.
       .addCase(fetchProjects.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
+      // Liste chargee avec succes.
       .addCase(fetchProjects.fulfilled, (state, action) => {
         state.loading = false;
         state.items = action.payload;
       })
+      // Erreur backend ou reseau.
       .addCase(fetchProjects.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;

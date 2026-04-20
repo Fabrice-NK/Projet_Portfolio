@@ -5,12 +5,14 @@ import { models } from "@/lib/models";
 
 export async function GET(request, { params }) {
   await initDb();
+  // Controle auth avant acces au detail.
   const userId = getUserIdFromRequest(request);
 
   if (!userId) {
     return NextResponse.json({ error: "Non autorise" }, { status: 401 });
   }
 
+  // Recupere le projet par sa cle primaire.
   const project = await models.Project.findByPk(params.id);
 
   if (!project) {
