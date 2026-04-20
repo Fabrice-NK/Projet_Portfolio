@@ -11,14 +11,17 @@ export default function RegisterPage() {
   const router = useRouter();
   const { loading, error } = useSelector((state) => state.auth);
 
+  // Etat local du formulaire d inscription.
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState({});
 
   const handleChange = (event) => {
+    // Met a jour le champ cible sans reinitialiser le reste du formulaire.
     setForm((prev) => ({ ...prev, [event.target.name]: event.target.value }));
   };
 
   const validate = () => {
+    // Validation front pour fournir un retour immediat.
     const nextErrors = {};
     if (!form.name.trim()) nextErrors.name = "Le nom est obligatoire";
     if (!form.email.trim()) nextErrors.email = "L'email est obligatoire";
@@ -35,6 +38,7 @@ export default function RegisterPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    // Lance l inscription via Redux Toolkit.
     const result = await dispatch(registerUser(form));
     if (registerUser.fulfilled.match(result)) {
       router.push("/login");

@@ -1,5 +1,6 @@
 import * as yup from "yup";
 
+// Schemas Yup reutilises par les routes API pour centraliser les regles metier.
 export const registerSchema = yup.object({
   name: yup.string().required("Le nom est obligatoire").min(2, "Minimum 2 caracteres"),
   email: yup.string().required("L'email est obligatoire").email("Email invalide"),
@@ -20,6 +21,7 @@ export const testimonialSchema = yup.object({
 });
 
 export function normalizeValidationError(error) {
+  // Convertit les erreurs Yup en message simple pour le frontend.
   if (error?.name === "ValidationError") {
     return error.message;
   }

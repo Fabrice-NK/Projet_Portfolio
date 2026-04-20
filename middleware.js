@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+// Ancienne implementation de protection de routes.
+// Le projet actif utilise proxy.js sous Next 16, mais ce fichier reste documente pour reference.
 const PUBLIC_PAGES = ["/login", "/register"];
 
 export function middleware(request) {

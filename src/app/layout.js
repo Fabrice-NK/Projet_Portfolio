@@ -5,6 +5,7 @@ import AuthGate from "@/components/AuthGate";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+// Police principale chargee via Google Fonts.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -20,7 +21,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={poppins.variable}>
       <body>
+        {/* Le provider Redux rend le store disponible partout. */}
         <StoreProvider>
+          {/* Point d extension pour une future garde globale cote client. */}
           <AuthGate>
             <Header />
             {children}

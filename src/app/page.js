@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchMe } from "@/store/slices/authSlice";
 import { profileData } from "@/lib/portfolioData";
 
+// Couleurs de badges par categorie de competences.
 const CATEGORY_COLORS = {
   Web: "#0d6e6e",
   Backend: "#6e3d0d",
@@ -18,6 +19,7 @@ export default function Home() {
   const { user } = useSelector((state) => state.auth);
 
   useEffect(() => {
+    // Recharge l utilisateur courant pour personnaliser le hero apres connexion.
     dispatch(fetchMe());
   }, [dispatch]);
 
@@ -77,6 +79,7 @@ export default function Home() {
             </span>
             <ul className="skills-list">
               {profileData.skills
+                // On ne garde que les competences de la categorie courante.
                 .filter((s) => s.category === cat)
                 .map((s) => (
                   <li

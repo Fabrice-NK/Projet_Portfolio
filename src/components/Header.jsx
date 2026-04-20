@@ -7,14 +7,17 @@ import { profileData } from "@/lib/portfolioData";
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  // Les pages publiques gardent une interface minimale sans navigation privee.
   const isPublic = pathname === "/login" || pathname === "/register";
 
   const handleLogout = async () => {
     try {
+      // Supprime le cookie d authentification cote serveur.
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {
       // Ignore network failures during logout and continue local cleanup.
     }
+    // Nettoie aussi le token local utilise par Axios.
     localStorage.removeItem("token");
     router.replace("/login");
   };
