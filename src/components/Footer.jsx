@@ -5,6 +5,7 @@ import { profileData } from "@/lib/portfolioData";
 
 export default function Footer() {
   const pathname = usePathname();
+  // Meme logique que le header: footer masque sur login/register.
   const isPublic = pathname === "/login" || pathname === "/register";
 
   if (isPublic) return null;

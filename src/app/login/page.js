@@ -11,14 +11,17 @@ export default function LoginPage() {
   const router = useRouter();
   const { loading, error } = useSelector((state) => state.auth);
 
+  // Etat local du formulaire de connexion.
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
 
   const handleChange = (event) => {
+    // Met a jour uniquement le champ modifie.
     setForm((prev) => ({ ...prev, [event.target.name]: event.target.value }));
   };
 
   const validate = () => {
+    // Validation front basique avant l appel API.
     const nextErrors = {};
     if (!form.email.trim()) nextErrors.email = "L'email est obligatoire";
     if (!form.password.trim()) nextErrors.password = "Le mot de passe est obligatoire";
@@ -31,6 +34,7 @@ export default function LoginPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    // Le thunk Redux encapsule l appel backend et la gestion d erreur.
     const result = await dispatch(loginUser(form));
     if (loginUser.fulfilled.match(result)) {
       router.push("/");

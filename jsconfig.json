@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "paths": {
+      // Autorise les imports absolus prefixes par @/.
       "@/*": ["./src/*"]
     }
   }
